@@ -1,0 +1,42 @@
+<!-- 通用栏目组件：匹配示例样式 -->
+<section id="{{ .id }}" class="mb-10">
+  <!-- 红色栏目标题 + 分隔线 -->
+  <div class="d-flex align-items-center mb-3">
+    <h2 class="section-title text-danger fw-bold">{{ .name }}</h2>
+    <div class="flex-grow-1 border-bottom border-secondary mx-3"></div>
+    <a href="#" class="text-secondary"><i class="fa fa-plus"></i> 更多</a>
+  </div>
+
+  <!-- 焦点图区域（带图片标题） -->
+  <div class="position-relative mb-4">
+    <img src="/images/{{ .id }}-featured.jpg" class="w-100 object-cover" style="height: 220px;" alt="{{ .name }}焦点图">
+    <div class="position-absolute bottom-0 start-0 bg-black bg-opacity-50 text-white p-2" style="width: 100%;">
+      <p class="mb-0">{{ .imageCaption }}</p>
+    </div>
+  </div>
+
+  <!-- 第一条：图文标题（大图+长标题） -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <img src="/images/{{ .id }}-article.jpg" class="w-100 h-100 object-cover" alt="{{ index .articles 0 }}">
+    </div>
+    <div class="col-md-8">
+      <h3 class="fs-5 fw-bold">
+        <a href="#" class="text-dark">{{ index .articles 0 }}</a>
+      </h3>
+      <div class="text-secondary small">
+        <span><i class="fa fa-clock-o"></i> 2024-08-10</span>
+        <span class="ms-3"><i class="fa fa-eye"></i> 3.2万</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 后5条：文字标题列表 -->
+  <ul class="list-unstyled text-news-list">
+    {{ range $i, $article := slice (index .articles 1) (index .articles 2) (index .articles 3) (index .articles 4) (index .articles 5) }}
+    <li class="mb-2">
+      <a href="#" class="text-dark">{{ $article }}</a>
+    </li>
+    {{ end }}
+  </ul>
+</section>

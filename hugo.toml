@@ -1,0 +1,135 @@
+# ====================================================================
+# 你的 Hugo 网站主配置文件 (hugo.toml)
+# 位于项目根目录 D:\gongyidemo\gongyidemo\hugo.toml
+# ====================================================================
+
+baseURL = "https://www.yourdomain.com/" # 替换为你的最终域名，例如 https://my-dnyxxg.pages.dev/
+title = "我的DNYXXG风格资讯站" # 你的网站标题
+languageCode = "zh-cn" # 网站语言
+DefaultContentLanguage = "zh" # 默认内容语言
+theme = "PaperMod" # **指定你正在使用 PaperMod 主题**
+
+[pagination]
+    pagerSize = 10
+enableRobotsTXT = true # 启用 robots.txt
+enableEmoji = true # 启用 Emoji
+enableGitInfo = false # 禁用 Git 信息，保持构建一致性
+disablePathToLower = true # 路径不转换为小写，保留原始大小写
+buildDrafts = false # 构建时跳过草稿
+buildFuture = false # 构建时跳过未来日期的文章
+buildExpired = false # 构建时跳过过期文章
+
+# ====================================================================
+# PaperMod 主题参数配置 (位于 [params] 下)
+# 这些参数用于控制 PaperMod 主题的外观和行为
+# ====================================================================
+[params]
+    # 默认主题模式：light (亮色) 或 dark (暗色)
+    defaultTheme = "light"
+    # 是否禁用主题模式切换按钮
+    disableThemeToggle = false
+
+    # 网站的关键字和描述，用于SEO
+    keywords = ["资讯", "新闻", "科技", "行业", "DNYXXG"]
+    author = "你的名称" # 显示在网站底部或其他位置
+    description = "一个简洁现代的资讯采集站，模仿DNYXXG风格"
+    # 社交媒体分享时显示的默认图片
+    images = ["/images/default-share-image.jpg"] # 请确保你的 static/images/ 目录下有这张图片
+
+    # 首页信息配置
+    [params.home]
+        # 如果你不想在首页显示大段的欢迎文本，可以将此项留空或删除
+        homeInfoParams = {}
+        # 是否显示最近文章（默认通常为 true）
+        ShowRecent = true
+        # 是否显示分类和标签列表在首页（可选）
+        # ShowCategories = true
+        # ShowTags = true
+
+    # 文章列表和单页布局相关参数
+    ShowReadingTime = true # 是否显示文章阅读时间
+    ShowShareButtons = false # 是否显示分享按钮 (DNYXXG风格偏简洁，通常关闭)
+    ShowPostNavLinks = true # 是否显示文章导航链接 (上一篇/下一篇)
+    ShowBreadCrumbs = true # 是否显示面包屑导航
+    ShowCodeCopyButtons = true # 是否显示代码块复制按钮
+    ShowToc = true # 是否显示文章目录 (Table of Contents)
+    ShowWordCount = true # 是否显示文章字数
+    ShowRssIcon = true # 是否显示 RSS 订阅图标
+
+    # 搜索功能配置 (可选，如果需要内置搜索)
+    # [params.fuseOpts]
+    #   ignoreLocation = true
+    #   threshold = 0.1
+
+    # 自定义 CSS 和 JS 文件引用
+    [params.assets]
+      # 在 assets/css/ 目录下创建你的自定义 CSS 文件，如 my_custom_styles.css
+      customCSS = ["css/my_custom_styles.css"]
+      # customJS = ["js/my_custom_script.js"] # 如果你有自定义JS文件
+    
+        # config/_default/params.toml
+
+    
+# ====================================================================
+# 菜单配置
+# ====================================================================
+[menu]
+    [[menu.main]]
+        identifier = "home"
+        name = "首页"
+        url = "/"
+        weight = 10
+    [[menu.main]]
+        identifier = "categories"
+        name = "分类"
+        url = "/categories/"
+        weight = 20
+    [[menu.main]]
+        identifier = "tags"
+        name = "标签"
+        url = "/tags/"
+        weight = 30
+    [[menu.main]]
+        identifier = "archives"
+        name = "归档"
+        url = "/archives/"
+        weight = 40
+
+# ====================================================================
+# 多语言配置 (如果不需要多语言，可以删除此节或简化)
+# ====================================================================
+[languages]
+  [languages.zh]
+    languageName = "zh"
+    title = "我的DNYXXG风格资讯站" # 特定语言的标题
+    weight = 1
+    # [languages.zh.params] # 特定语言的参数，会覆盖全局params
+      # homeInfoParams = { Title = "你好！" } # 示例
+
+# ====================================================================
+# 输出格式 (可选，用于RSS, Sitemap等)
+# ====================================================================
+[outputs]
+    home = ["HTML", "RSS", "JSON"] # 为首页生成HTML, RSS, JSON (JSON用于搜索功能)
+    page = ["HTML"]
+    section = ["HTML", "RSS"]
+    taxonomy = ["HTML", "RSS"]
+    term = ["HTML", "RSS"]
+
+# ====================================================================
+# Markdown 渲染和代码高亮配置
+# ====================================================================
+[markup.highlight]
+    anchorLineNos = true
+    codeFences = true
+    guessSyntax = true
+    hl_Lines = ""
+    lineNos = true
+    noClasses = false
+    style = "github" # 代码高亮样式，可根据喜好更改 (如 `dracula`, `monokai`, `native` 等)
+    tabWidth = 4
+
+[imaging]
+  enabled = true
+  quality = 80  # 图片质量（0-100）
+  resampleFilter = "CatmullRom"  # 重采样算法

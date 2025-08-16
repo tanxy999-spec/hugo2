@@ -1,0 +1,50 @@
+# 网站基础信息
+baseURL = "http://localhost:1313"
+languageCode = "zh-CN"
+title = "中国报道网复刻版"
+
+# 导航菜单（9个主要栏目）
+[[menu.main]]
+  name = "今日要闻"
+  url = "#news"
+  weight = 1
+
+[[menu.main]]
+  name = "乡村振兴"
+  url = "#rural"
+  weight = 2
+
+[[menu.main]]
+  name = "金融财经"
+  url = "#finance"
+  weight = 3
+
+[[menu.main]]
+  name = "文化旅游"
+  url = "#culture"
+  weight = 4
+
+[[menu.main]]
+  name = "科技创新"
+  url = "#tech"
+  weight = 5
+
+[[menu.main]]
+  name = "教育发展"
+  url = "#education"
+  weight = 6
+
+[[menu.main]]
+  name = "健康中国"
+  url = "#health"
+  weight = 7
+
+[[menu.main]]
+  name = "生态环保"
+  url = "#environment"
+  weight = 8
+
+[[menu.main]]
+  name = "视频新闻"
+  url = "#video"
+  weight = 9
